@@ -1,4 +1,5 @@
-const URL_API = import.meta.env.VITE_API_URL ?? "http://localhost:3000/api";
+const URL_BASE = (import.meta.env.VITE_API_URL ?? "http://localhost:3000").trim().replace(/\/+$/, "");
+const URL_API = URL_BASE.endsWith("/api") ? URL_BASE : `${URL_BASE}/api`;
 const CLAVE_SESION = "brawl_sesion";
 const CLAVE_TOKEN = "brawl_token";
 
