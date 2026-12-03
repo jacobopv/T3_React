@@ -8,7 +8,13 @@ import usuariosRoutes from "./routes/usuarios.routes.js";
 const app = express();
 const PUERTO = process.env.PORT ?? 3000;
 
-app.use(cors({ origin: process.env.FRONTEND_URL ?? "http://localhost:5173" }));
+const origenesPermitidos = [process.env.FRONTEND_URL, ...(process.env.CORS_ORIGINS ?? "").split(",")]
+  .map((origen) => origen?.trim().replace(/\/+$/, ""))
+  .filter(Boolean);
+
+if (origenesPermitidos.length === 0) origenesPermitidos.push("http://localhost:5173");
+
+app.use(cors({ origin: origenesPermitidos }));
 app.use(express.json());
 
 app.get("/api/salud", async (req, res) => {
@@ -25,4 +31,5 @@ app.use("/api/usuarios", usuariosRoutes);
 
 app.listen(PUERTO, () => {
   console.log(`Servidor listo en http://localhost:${PUERTO}`);
+  console.log("Orígenes permitidos:", origenesPermitidos.join(", "));
 });
