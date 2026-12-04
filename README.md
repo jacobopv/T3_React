@@ -16,6 +16,12 @@ La interfaz gráfica de este proyecto ha sido diseñada pensando en la usabilida
 Puedes acceder y probar la interfaz en los siguientes enlaces de producción:
 * 🌐 **Frontend (Vercel):** [https://t3-react-three.vercel.app/](https://t3-react-three.vercel.app/)
 * ⚙️ **Backend / API (Render):** [https://t3-react-7eif.onrender.com](https://t3-react-7eif.onrender.com)
+* Usuarios para el login:
+  User admin: admin
+  Password admin: admin123
+
+   User jugador: jugador
+   Password jugador: jugador123
 
 ## 🏗️ Arquitectura del Proyecto
 El proyecto utiliza un modelo de arquitectura **Cliente-Servidor**.
